@@ -1,5 +1,3 @@
-#this file stores the second option in the menu. adding a new student to the database.
-
 def store_new_student():
     #uses haar cascade classifier to detect faces and store them, creating a database
     import cv2 #for camera and object detection
@@ -41,6 +39,8 @@ def store_new_student():
             5 is the minNeighbors. The min amount of detection results to agree before considering a face was detected
                 between 3(more detection, potentially false positives) and 6(stricter more accurate detections) is a good value
         """
+        # the img at current iteration is only set to gray to detect the face and crop it
+        # because the haar cascade classifier works with grayscale input
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) 
         faces = facedetect.detectMultiScale(gray, 1.3, 5)
 
@@ -48,16 +48,15 @@ def store_new_student():
         # Only collect images if exactly one face is detected (as there may be two people in the frame)
         if len(faces) == 1:
             horizontal, vertical, width, height = faces[0] #coordinates of the face, set each to a variable
-            croppped_img = frame[vertical:vertical+height, horizontal:horizontal+width]
-            resized_img = cv2.resize(croppped_img, (50, 50))
+            cropped_img = frame[vertical:vertical+height, horizontal:horizontal+width]
             frame_count += 1
-            print(f"\n{faces[0]}")
+            print(f"\n{cropped_img}")
 
             # Save one image every 5 frames
             if frame_count % 5 == 0 and count < MAX_IMAGES:
                 count += 1
                 image_path = f"{folder}/{student_name}_{count}.jpg"
-                cv2.imwrite(image_path, resized_img)
+                cv2.imwrite(image_path, cropped_img)
             cv2.rectangle(frame,(horizontal, vertical), (horizontal+width, vertical+height),(50, 50, 255),2)
 
         cv2.putText(frame, f"Images collected: {count}/{MAX_IMAGES}",(20, 40), cv2.FONT_HERSHEY_COMPLEX, 0.7, (0, 255, 0), 2)

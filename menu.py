@@ -1,8 +1,8 @@
-import Students.new_student as st
+import new_student as st
 import os
 
 while True:
-    print("\n******************** MENU ******************** \n   *** 1) View students attendance \n   *** 2) Add new student \n   *** 3) Exit program")
+    print("\n******************** MENU ******************** \n   *** 1) View students attendance \n   *** 2) Add new student \n   *** 3) Record student attendance\n   *** 4)Exit program")
     choice = input(" - ").strip().lower()
 
     if choice == "1" or choice== "one":
@@ -16,7 +16,10 @@ while True:
         print("****************Adding new student****************")
         st.store_new_student()
 
-    elif choice == "3" or choice =="three":
+    elif choice == "3" or choice == "three":
+         print("")
+
+    elif choice == "4" or choice =="four":
          print("\nThank you for visiting.")
          break
 
