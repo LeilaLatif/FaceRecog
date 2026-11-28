@@ -16,12 +16,17 @@ def store_new_student():
     MAX_IMAGES = 30
 
     while True:
-
+        """
+        video.read() returns two values
+            stored in ret - boolean (if image was successfully read)
+            stored in frame - the numpy array of the image
+        """
         ret, frame = video.read()
         #if ret false (if no frame was captured)
         if not ret:
             print("Error reading webcam.")
             break #loop
+
         """
         (1) gray: frame at grayscale instead of BGR (from cv2.cvtColor())
         cv2.cvtColor() is an openCV mehod to change color format of an image 
@@ -52,17 +57,35 @@ def store_new_student():
             frame_count += 1
             print(f"\n{cropped_img}")
 
+            """
+            cv2.imwrite(output file name including extension ("output.png", image array to save)
+            cv2.rectangle(image, start_point, end_point, color, thickness)
+                image: input image where the rectangle will be drawn.
+                start_point: Tuple (x, y) for the top-left corner of the rectangle.
+                end_point: Tuple (x, y) for the bottom-right corner of the rectangle.
+                color: Rectangle border color in BGR format (e.g., (255, 0, 0) for blue).
+                thickness: Thickness of rectangle border in pixels. Use -1 to fill the rectangle with color.
+            """
             # Save one image every 5 frames
+            # every multiplier of 5 divided by 5 = remainder 0. so at 5, 10, 15, 20, etc. its true
             if frame_count % 5 == 0 and count < MAX_IMAGES:
-                count += 1
-                image_path = f"{folder}/{student_name}_{count}.jpg"
+                count += 1 
+                image_path = f"{folder}/{student_name}_{count}.jpg"  #Student/dataset/Leila_1 until _30
                 cv2.imwrite(image_path, cropped_img)
             cv2.rectangle(frame,(horizontal, vertical), (horizontal+width, vertical+height),(50, 50, 255),2)
 
+        """
+        cv.putText(image for putting text, text, coodinates to place text, letter font, letter size, letter color, letter thickness)
+        cv.imshow(window title, image to display)
+        cv.waitKey(time in miliseconds to wait)
+            it updates the opencv window every 1 milisec
+            checks for a key event (if key was pressed)
+        ord('q') converts a character into as ASCII number
+        """
         cv2.putText(frame, f"Images collected: {count}/{MAX_IMAGES}",(20, 40), cv2.FONT_HERSHEY_COMPLEX, 0.7, (0, 255, 0), 2)
-        cv2.imshow("Face Dataset Collection", frame)
-        k = cv2.waitKey(1)
-        if k == ord('q') or count >= MAX_IMAGES:
+        cv2.imshow("Face Dataset Collection", frame) #with this the window shows up
+        k = cv2.waitKey(1) #k stores the ASCII code of the key
+        if k == ord('q') or count >= MAX_IMAGES: #and ordd('q') stores ASCII code of 'q', so if its pressed its true
             break
 
     video.release()
